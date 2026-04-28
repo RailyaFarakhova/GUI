@@ -157,6 +157,7 @@ public class Phone implements ActionListener{ // this means that GUI uses some m
             }
         }
 
+        // --- FORMATTING ---
         switch(phoneNum.size()){
             case 1 -> {
                 phoneNum.add(0, "(");
@@ -191,6 +192,7 @@ public class Phone implements ActionListener{ // this means that GUI uses some m
             }
         }
 
+        // --- LABEL CHANGES ---
         if(phoneNum.size()>=17){
             label.setText("You have exceeded the number limit. Please press *");
             num = " ";
