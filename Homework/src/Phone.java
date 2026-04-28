@@ -4,13 +4,12 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
+import java.util.ArrayList;
 
 public class Phone implements ActionListener{ // this means that GUI uses some methods from the other class without being a child
     // --- PRIMITIVE VARIABLES HERE ---
     int count = 0;
-    String phoneNum = "";
-    String codefinalNum = "";
-    String finalNum = "";
+    ArrayList<String> phoneNum = new ArrayList<String>();
     String num = "";
 
     // --- INITIALIZE OBJECTS HERE ---
@@ -142,61 +141,71 @@ public class Phone implements ActionListener{ // this means that GUI uses some m
         String button = e.getActionCommand();
 
         switch (button) {
-            case "<html>0<br>Z</html>" -> phoneNum = phoneNum + "0";
-            case "1" -> phoneNum = phoneNum + "1";
-            case "<html><center>2<br>ABC</html>" -> phoneNum = phoneNum + "2";
-            case "<html><center>3<br>DEF</html>" -> phoneNum = phoneNum + "3";
-            case "<html><center>4<br>GHI</html>" -> phoneNum = phoneNum + "4";
-            case "<html><center>5<br>JKL</html>" -> phoneNum = phoneNum + "5";
-            case "<html><center>6<br>MNO</html>" -> phoneNum = phoneNum + "6";
-            case "<html><center>7<br>PRS</html>" -> phoneNum = phoneNum + "7";
-            case "<html><center>8<br>TUV</html>" -> phoneNum = phoneNum + "8";
-            case "<html><center>9<br>WXY</html>" -> phoneNum = phoneNum + "9";
-            default -> phoneNum = " ";
+            case "<html>0<br>Z</html>" -> phoneNum.add("0");
+            case "1" -> phoneNum.add("1");
+            case "<html><center>2<br>ABC</html>" -> phoneNum.add("2");
+            case "<html><center>3<br>DEF</html>" -> phoneNum.add("3");
+            case "<html><center>4<br>GHI</html>" -> phoneNum.add("4");
+            case "<html><center>5<br>JKL</html>" -> phoneNum.add("5");
+            case "<html><center>6<br>MNO</html>" -> phoneNum.add("6");
+            case "<html><center>7<br>PRS</html>" -> phoneNum.add("7");
+            case "<html><center>8<br>TUV</html>" -> phoneNum.add("8");
+            case "<html><center>9<br>WXY</html>" -> phoneNum.add("9");
+            case "*" -> {
+                phoneNum.clear();
+                num = " ";
+            }
         }
 
-        switch(phoneNum.length()){
-            case 7 -> {
-                String start = phoneNum.substring(0,3);
-                String end = phoneNum.substring(3,7);
-
-                finalNum = "(" + start + ")" + end;
-                num = finalNum;
+        switch(phoneNum.size()){
+            case 1 -> {
+                phoneNum.add(0, "(");
             }
-            case 10 -> {
-                String start = phoneNum.substring(0,3);
-                String middle = phoneNum.substring(3,6);
-                String end = phoneNum.substring(6,10);
-
-                finalNum = "(" + start + ")" + middle + "-" + end;
-                num = finalNum;
+            case 4 -> {
+                phoneNum.add(")");
             }
-            case 11 -> {
-                String code = phoneNum.substring(0,1);
-                String start = phoneNum.substring(1,4);
-                String middle = phoneNum.substring(4,7);
-                String end = phoneNum.substring(7,11);
-
-                finalNum = "+" + code + "(" + start + ")" + middle + "-" + end;
-                num = finalNum;
+            case 8 -> {
+                phoneNum.add("-");
             }
-            case 12 -> {
-                String code = phoneNum.substring(0,2);
-                String start = phoneNum.substring(2,5);
-                String middle = phoneNum.substring(5,8);
-                String end = phoneNum.substring(8,12);
+            case 14 -> {
+                phoneNum.removeFirst();
+                phoneNum.remove(3);
+                phoneNum.remove(6);
 
-                finalNum = "+" + code + "(" + start + ")" + middle + "-" + end;
-                num = finalNum;
+                phoneNum.add(0, "+");
+                phoneNum.add(2, "(");
+                phoneNum.add(6, ")");
+                phoneNum.add(10, "-");
             }
-            default -> num = phoneNum;
+            case 16 -> {
+                phoneNum.remove(2);
+                phoneNum.remove(5);
+                phoneNum.remove(8);
+
+                phoneNum.add(3, "(");
+                phoneNum.add(7, ")");
+                phoneNum.add(11, "-");
+            }
+            default -> {
+
+            }
         }
 
-        if(phoneNum.length()>=12){
-            num = "";
+        if(phoneNum.size()>=17){
+            label.setText("You have exceeded the number limit. Please press *");
+            num = " ";
+        }else if(phoneNum.isEmpty()){
+            label.setText("Keypad: ");
+        }else {
+            String digit = "";
+            for(int i = 0; i < phoneNum.size(); i++){
+                digit+= phoneNum.get(i);
+            }
+            num = digit;
+
+            label.setText("Keypad: " + num);
         }
 
-        label.setText("Keypad: " + num);
         panel.updateUI();
     }
 }
