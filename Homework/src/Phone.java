@@ -83,7 +83,7 @@ public class Phone implements ActionListener{ // this means that GUI uses some m
         button10.addActionListener(this);
         button10.setPreferredSize(new Dimension(100,105));
 
-        label = new JLabel("Times clicked: " + count + " ");
+        label = new JLabel("Keypad: " );
         label.setFont(new Font("Arial", Font.PLAIN, 15));
         label.setPreferredSize(new Dimension(1000, 100));
 
